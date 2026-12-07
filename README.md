@@ -7,6 +7,9 @@
 ## 📑 Table of Contents
 
 - [Overview](#overview)
+- [Key Features](#key-features)
+- [Preview & Demo Video](#preview--demo-video)
+- [Tech Stack](#tech-stack)
 - [System Architecture](#system-architecture)
 - [Hardware Requirements](#hardware-requirements)
 - [Pin Configuration](#pin-configuration)
@@ -29,6 +32,46 @@
 The firmware reads **temperature** and **humidity** from a **DHT21 sensor** every loop cycle and transmits that data to a remote server every **60 seconds** via HTTP POST requests over a Wi-Fi connection. Visual status feedback is provided through a **3-color LED indicator system** (Red, Blue, Green).
 
 This device serves as the **environmental data collection node**, sending sensor readings to the backend API which stores, processes, and exposes the data to the mobile and web dashboard applications.
+
+---
+
+## Key Features
+
+- **Real-time Environmental Monitoring** — Continuously reads temperature (°C) and relative humidity (%) from the DHT21 (AM2301) sensor.
+- **Automated Periodic Reporting** — Transmits sensor data to the remote PHP/MySQL backend every 60 seconds via HTTP POST.
+- **Auto-Reconnect Wi-Fi** — Automatically detects Wi-Fi disconnection and attempts reconnection without blocking the main loop.
+- **3-Color LED Status Indicators** — Visual hardware feedback for startup/error (Red), Wi-Fi/sensor status (Blue), and successful transmission (Green).
+- **Relay & Gas Sensor Ready** — Pre-configured GPIO pins for actuator relay control (`D6`) and MQ gas sensor (`A0`) expansion.
+- **Secure Credential Management** — Separates sensitive Wi-Fi and API endpoint credentials into `include/secrets.h` (gitignored).
+
+---
+
+## Preview & Demo Video
+
+### 📸 Application / Hardware Preview
+
+> _Screenshots of the hardware wiring, Serial Monitor output, and web dashboard can be placed here._
+>
+> | Hardware Setup (NodeMCU + DHT21) | Serial Monitor & Web Dashboard |
+> |---|---|
+> | `![Hardware Setup](docs/images/hardware-setup.png)` _(coming soon)_ | `![Dashboard Preview](docs/images/dashboard-preview.png)` _(coming soon)_ |
+
+### 🎥 YouTube Demo Video
+
+- **Demo Video:** [Watch on YouTube](https://www.youtube.com/watch?v=YOUR_VIDEO_ID) _(replace with actual YouTube demo link)_
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Microcontroller** | NodeMCU v2 (ESP8266) |
+| **Framework & Build** | Arduino Framework via PlatformIO |
+| **Language** | C++ (Firmware), PHP (Backend API) |
+| **Sensors & Actuators** | DHT21 (AM2301), MQ Gas Sensor (A0), 5V Relay |
+| **Communication** | Wi-Fi 2.4 GHz, HTTP POST (`ESP8266HTTPClient`) |
+| **Libraries** | `adafruit/DHT sensor library@^1.4.6`, `ESP8266WiFi` |
 
 ---
 
@@ -328,6 +371,9 @@ This project is developed by **Inovokasi 2024** and is part of the **IQACS Kopi 
 ## 📑 Daftar Isi
 
 - [Gambaran Umum](#gambaran-umum)
+- [Fitur Utama](#fitur-utama)
+- [Preview & Video Demo](#preview--video-demo)
+- [Teknologi yang Dipakai](#teknologi-yang-dipakai)
 - [Arsitektur Sistem](#arsitektur-sistem)
 - [Kebutuhan Hardware](#kebutuhan-hardware)
 - [Konfigurasi Pin](#konfigurasi-pin)
@@ -349,6 +395,46 @@ This project is developed by **Inovokasi 2024** and is part of the **IQACS Kopi 
 Firmware ini membaca data **suhu** dan **kelembaban** dari **sensor DHT21** di setiap siklus loop, kemudian mengirimkan data tersebut ke server jarak jauh setiap **60 detik** melalui permintaan HTTP POST menggunakan koneksi Wi-Fi. Umpan balik status visual diberikan melalui **sistem indikator LED 3 warna** (Merah, Biru, Hijau).
 
 Perangkat ini berfungsi sebagai **node pengumpul data lingkungan**, mengirimkan pembacaan sensor ke API backend yang menyimpan, memproses, dan mengekspos data ke aplikasi dashboard mobile maupun web.
+
+---
+
+## Fitur Utama
+
+- **Pemantauan Lingkungan Real-time** — Membaca suhu (°C) dan kelembapan relatif (%) secara kontinu dari sensor DHT21 (AM2301).
+- **Pengiriman Data Otomatis Berkala** — Mengirimkan data sensor ke backend PHP/MySQL setiap 60 detik melalui HTTP POST.
+- **Auto-Reconnect Wi-Fi** — Mendeteksi koneksi Wi-Fi terputus secara otomatis dan melakukan rekoneksi tanpa menghentikan loop utama.
+- **Indikator LED 3 Warna** — Umpan balik visual untuk status startup/error (Merah), Wi-Fi/sensor (Biru), dan pengiriman berhasil (Hijau).
+- **Siap Ekspansi Relay & Sensor Gas** — Pin GPIO sudah disiapkan untuk kontrol aktuator relay (`D6`) dan sensor gas MQ (`A0`).
+- **Manajemen Kredensial Aman** — Memisahkan kredensial Wi-Fi dan endpoint API ke dalam `include/secrets.h` (diabaikan oleh git).
+
+---
+
+## Preview & Video Demo
+
+### 📸 Preview / Screenshot Aplikasi
+
+> _Screenshot rangkaian hardware, output Serial Monitor, dan tampilan dashboard web dapat ditambahkan di sini._
+>
+> | Rangkaian Hardware (NodeMCU + DHT21) | Serial Monitor & Dashboard Web |
+> |---|---|
+> | `![Hardware Setup](docs/images/hardware-setup.png)` _(segera hadir)_ | `![Dashboard Preview](docs/images/dashboard-preview.png)` _(segera hadir)_ |
+
+### 🎥 Link Video Demo YouTube
+
+- **Video Demo:** [Tonton di YouTube](https://www.youtube.com/watch?v=YOUR_VIDEO_ID) _(ganti dengan link video demo YouTube yang sebenarnya)_
+
+---
+
+## Teknologi yang Dipakai
+
+| Lapisan | Teknologi |
+|---|---|
+| **Mikrokontroler** | NodeMCU v2 (ESP8266) |
+| **Framework & Build** | Arduino Framework melalui PlatformIO |
+| **Bahasa Pemrograman** | C++ (Firmware), PHP (Backend API) |
+| **Sensor & Aktuator** | DHT21 (AM2301), Sensor Gas MQ (A0), Relay 5V |
+| **Komunikasi** | Wi-Fi 2.4 GHz, HTTP POST (`ESP8266HTTPClient`) |
+| **Library** | `adafruit/DHT sensor library@^1.4.6`, `ESP8266WiFi` |
 
 ---
 
